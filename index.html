@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramudi & Tharindu - Save The Date</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #061121;
+            --navy-light: #0A192F;
+            --gold: #D4AF37;
+            --cream: #FAF9F6;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--navy);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--navy);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #loader.hidden {
+            transform: translateY(-100%);
+        }
+
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-top: 2px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 4rem;
+            background-color: rgba(6, 17, 33, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+        }
+
+        /* Vogue-Style Full Screen Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            background-color: var(--navy);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 
+               IMPORTANT: I've used an online placeholder here because the local file path 
+               was being blocked by your browser's security settings (which is why the image didn't show).
+               Replace this URL with the path to your photo once it's in the same folder as this file!
+            */
+            background-image: url('SIF03153-Edit.JPEG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Parallax effect */
+            z-index: 1;
+            animation: panImage 30s infinite alternate linear;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(6, 17, 33, 0.3) 0%, rgba(6, 17, 33, 0.8) 100%);
+            z-index: 2;
+        }
+
+        @keyframes panImage {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-content {
+            z-index: 3;
+            color: var(--cream);
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 12px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .title {
+            font-size: 8vw;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Fix: Removed opacity: 0 from here so the children spans can become visible */
+        }
+
+        .title span {
+            display: block;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .title .amp {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 6vw;
+            margin: -20px 0;
+        }
+
+        .date {
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: var(--cream);
+            opacity: 0;
+            transform: translateY(20px);
+            border-top: 1px solid rgba(212, 175, 55, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 1rem 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            padding: 6rem 2rem;
+            background-color: var(--cream);
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 4rem;
+            letter-spacing: 2px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-box .num {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-box .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--navy-light);
+        }
+
+        /* Image Gallery Section */
+        .gallery-section {
+            padding: 8rem 5%;
+            background-color: var(--navy);
+            color: var(--cream);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(6, 17, 33, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Details Section */
+        .details-section {
+            padding: 8rem 2rem;
+            background-color: var(--cream);
+            text-align: center;
+        }
+
+        .parents-container {
+            max-width: 800px;
+            margin: 0 auto 6rem auto;
+        }
+
+        .parent-group {
+            margin-bottom: 4rem;
+        }
+
+        .parent-text {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--navy-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .parent-names {
+            font-size: 2rem;
+            color: var(--navy);
+            line-height: 1.4;
+        }
+
+        .parent-amp {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .celebrate {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-top: 5rem;
+        }
+
+        .event-cards {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            flex: 1;
+            padding: 4rem 2rem;
+            background: var(--white);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            color: var(--navy);
+            text-transform: uppercase;
+        }
+
+        .card p {
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--navy-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: var(--cream);
+            padding: 8rem 2rem 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-line {
+            width: 1px;
+            height: 80px;
+            background-color: var(--gold);
+            margin: 0 auto 3rem auto;
+        }
+
+        .footer-logo {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 3rem;
+        }
+
+        .rsvp {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .rsvp-number {
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-style: normal;
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.4;
+        }
+
+        /* Animation Classes */
+        .hero-anim {
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .title {
+                font-size: 12vw;
+            }
+
+            .title .amp {
+                font-size: 10vw;
+                margin: -10px 0;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                letter-spacing: 8px;
+            }
+
+            .date {
+                font-size: 1.2rem;
+                padding: 1rem 2rem;
+            }
+
+            .event-cards {
+                flex-direction: column;
+            }
+
+            nav {
+                padding: 2rem;
+            }
+
+            nav.scrolled {
+                padding: 1rem 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .timer {
+                gap: 2rem;
+            }
+
+            .time-box .num {
+                font-size: 3rem;
+            }
+
+            .parent-names {
+                font-size: 1.6rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 16vw;
+            }
+
+            .title .amp {
+                font-size: 14vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">P & T</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="subtitle hero-anim" style="transition-delay: 0.2s">Save The Date</p>
+            <h1 class="title">
+                <span class="hero-anim" style="transition-delay: 0.5s">PRAMUDI</span>
+                <span class="amp hero-anim" style="transition-delay: 0.7s">&</span>
+                <span class="hero-anim" style="transition-delay: 0.9s">THARINDU</span>
+            </h1>
+            <p class="date hero-anim" style="transition-delay: 1.2s">17TH JULY 2026</p>
+        </div>
+    </section>
+
+    <!-- Countdown Timer -->
+    <section class="countdown-section">
+        <h2 class="countdown-title reveal">The Journey Begins In</h2>
+        <div class="timer reveal" id="countdown">
+            <div class="time-box"><span class="num" id="days">00</span><span class="label">Days</span></div>
+            <div class="time-box"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+            <div class="time-box"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+            <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="gallery-section">
+        <div class="section-header reveal">
+            <h2>Captured Moments</h2>
+            <p>A glimpse into our beautiful journey together</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Replace these placeholder URLs with your actual image file names (e.g. src="photo1.jpg") -->
+            <div class="gallery-item reveal">
+                <img src="6a435c79-8ada-4cf4-8674-16ca7163cd5d.jpg" alt="Gallery Photo 1">
+            </div>
+            <div class="gallery-item reveal" style="transition-delay: 0.2s;">
+                <img src="IMG_44406 AM_0.PNG" alt="Gallery Photo 3">
+            </div>
+            <div class="gallery-item reveal" style="transition-delay: 0.4s;">
+                <img src="SIF03063-Edit.jpg" alt="Gallery Photo 2">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details-section">
+        <div class="parents-container">
+            <div class="parent-group reveal">
+                <p class="parent-text">Beloved daughter of</p>
+                <h3 class="parent-names">MR. TISSA KUMARA <div class="parent-amp">&</div> MRS. AJANTHA PERERA</h3>
+            </div>
+
+            <div class="parent-group reveal">
+                <p class="parent-text">Together with loving son of</p>
+                <h3 class="parent-names">MR. GAMINI KUMARA <div class="parent-amp">&</div> MRS. KUSUM CHANDRIKA</h3>
+            </div>
+
+            <p class="celebrate reveal">To celebrate the marriage of their children</p>
+        </div>
+
+        <div class="event-cards">
+            <div class="card reveal" style="transition-delay: 0.2s">
+                <div class="card-icon">✦</div>
+                <h3>Time</h3>
+                <p>From 6:28 P.M.<br>Onwards</p>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.4s">
+                <div class="card-icon">✦</div>
+                <h3>Venue</h3>
+                <p>At Ramadia Grand<br>Moratuwa</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-line reveal"></div>
+        <h2 class="footer-logo reveal">P & T</h2>
+        <p class="rsvp reveal">
+            Kindly RSVP by calling
+            <span class="rsvp-number">0755 828486</span>
+        </p>
+        <p class="copyright reveal">© 2026 Pramudi & Tharindu. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hero & Loader Animations
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+
+            setTimeout(() => {
+                loader.classList.add('hidden');
+
+                setTimeout(() => {
+                    document.querySelectorAll('.hero-anim').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    });
+                }, 500); // Shorter delay so the text pops right after loader disappears
+            }, 800);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for all scroll reveal animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Countdown Timer
+        const weddingDate = new Date("July 17, 2026 18:28:00").getTime();
+
+        const timerInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("countdown").innerHTML = "<div class='time-box'><span class='num'>The Day Has Arrived!</span></div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+
+</html>
